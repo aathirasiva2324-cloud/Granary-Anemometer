@@ -1,7 +1,11 @@
 :root {
   --bg-deep: #0f141d;
   --bg-panel: #192130;
-  --border-iron: #2f3b50;
+  --border-iron: #364761;
+  --border-ui: #364761;
+  --radius-modal: 14px;
+  --radius-card: 10px;
+  --radius-badge: 6px;
   --accent-amber: #e2a442;
   --accent-wheat: #f5d68a;
   --accent-wind: #5eead4;
@@ -52,8 +56,8 @@ body {
   gap: 0.5rem 1rem;
   padding: 0.5rem 0.85rem;
   background: var(--bg-panel);
-  border: 1px solid var(--border-iron);
-  border-radius: 10px;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius-card);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   transition: opacity 220ms ease;
 }
@@ -69,8 +73,8 @@ body {
   gap: 0.65rem;
   padding: 0.38rem 0.75rem;
   background: rgba(20, 27, 39, 0.92);
-  border: 1px solid var(--border-iron);
-  border-radius: 10px;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius-card);
   overflow-x: auto;
   transition: opacity 200ms ease;
 }
@@ -85,8 +89,8 @@ body {
   justify-content: center;
   padding: 0.22rem 0.6rem;
   background: rgba(94, 234, 212, 0.1);
-  border: 1px solid rgba(94, 234, 212, 0.35);
-  border-radius: 8px;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius-badge);
   flex-shrink: 0;
 }
 
@@ -118,8 +122,8 @@ body {
   gap: 0.45rem;
   padding: 0.25rem 0.55rem;
   background: #131925;
-  border: 1px solid var(--border-iron);
-  border-radius: 8px;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius-badge);
   flex-shrink: 0;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
@@ -199,8 +203,8 @@ body {
   min-width: 148px;
   padding: 0.24rem 0.55rem;
   background: #131925;
-  border: 1px solid var(--border-iron);
-  border-radius: 8px;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius-badge);
   flex-shrink: 0;
 }
 
@@ -270,13 +274,13 @@ body {
 .hud-badge {
   background: rgba(226, 164, 66, 0.16);
   color: var(--accent-wheat);
-  border: 1px solid rgba(226, 164, 66, 0.45);
+  border: 1px solid var(--border-ui);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 0.18rem 0.45rem;
-  border-radius: 6px;
+  border-radius: var(--radius-badge);
 }
 
 .hud-text {
@@ -304,8 +308,8 @@ body {
 .hud-moves-box {
   padding: 0.16rem 0.55rem;
   background: rgba(15, 23, 42, 0.72);
-  border: 1px solid var(--border-iron);
-  border-radius: 8px;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius-badge);
   transition: border-color 180ms ease, background 180ms ease;
 }
 
@@ -399,9 +403,9 @@ button:focus-visible {
   font-size: 0.68rem;
   font-weight: 800;
   padding: 0.14rem 0.42rem;
-  border-radius: 5px;
+  border-radius: var(--radius-badge);
   background: rgba(94, 234, 212, 0.14);
-  border: 1px solid rgba(94, 234, 212, 0.4);
+  border: 1px solid var(--border-ui);
   color: var(--accent-wind);
   letter-spacing: 0.04em;
 }
@@ -420,9 +424,9 @@ button:focus-visible {
 
 .hud-rotor-chip {
   padding: 0.14rem 0.5rem;
-  border-radius: 7px;
+  border-radius: var(--radius-badge);
   background: rgba(15, 23, 42, 0.65);
-  border: 1px solid var(--border-iron);
+  border: 1px solid var(--border-ui);
   transition: border-color 150ms ease, background 150ms ease;
 }
 
@@ -436,9 +440,9 @@ button:focus-visible {
   font-size: 0.68rem;
   font-weight: 800;
   padding: 0.16rem 0.48rem;
-  border-radius: 6px;
+  border-radius: var(--radius-badge);
   background: rgba(148, 163, 184, 0.14);
-  border: 1px solid var(--border-iron);
+  border: 1px solid var(--border-ui);
   color: var(--text-muted);
   letter-spacing: 0.05em;
 }
@@ -508,9 +512,9 @@ button:focus-visible {
   right: 0.7rem;
   max-width: min(380px, 85%);
   padding: 0.42rem 0.85rem;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   background: rgba(8, 13, 23, 0.95);
-  border: 1px solid rgba(148, 163, 184, 0.45);
+  border: 1px solid var(--border-ui);
   border-left: 3px solid #86fae7;
   color: #ffffff;
   font-family: var(--font-mono);
@@ -573,9 +577,9 @@ button:focus-visible {
   overflow-y: auto;
   background: rgba(21, 28, 41, 0.88);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(94, 234, 212, 0.2);
+  border: 1px solid var(--border-ui);
   border-top: 3px solid var(--accent-amber);
-  border-radius: 16px;
+  border-radius: var(--radius-modal);
   padding: 1.35rem 1.45rem;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   animation: panelEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1059,9 +1063,9 @@ button:focus-visible {
 .overlay-card {
   width: min(460px, 100%);
   background: var(--bg-panel);
-  border: 1px solid var(--border-iron);
+  border: 1px solid var(--border-ui);
   border-top: 3px solid var(--accent-amber);
-  border-radius: 14px;
+  border-radius: var(--radius-modal);
   padding: 1.4rem;
   text-align: center;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
