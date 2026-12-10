@@ -697,18 +697,23 @@ button:focus-visible {
   font-size: 0.96rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 130ms ease, background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .menu-btn:hover {
   transform: translateX(4px);
-  background: rgba(45, 58, 82, 0.95);
+  background: rgba(45, 59, 84, 0.96);
+  color: #ffffff;
   border-color: var(--accent-amber);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .menu-btn:active {
-  transform: translateX(2px) scale(0.99);
+  transform: translateX(2px) scale(0.985);
+  background: rgba(26, 36, 54, 0.98);
+  color: var(--accent-wind);
+  border-color: var(--accent-wind);
+  box-shadow: 0 2px 8px rgba(94, 234, 212, 0.22);
 }
 
 .menu-btn-primary {
@@ -720,8 +725,16 @@ button:focus-visible {
 
 .menu-btn-primary:hover {
   background: linear-gradient(180deg, #86fae7, #2dd4b8);
+  color: #04070b;
   border-color: #ccfbf1;
   box-shadow: 0 10px 26px rgba(34, 197, 168, 0.45);
+}
+
+.menu-btn-primary:active {
+  background: linear-gradient(180deg, #2dd4b8, #179b84);
+  color: #04070b;
+  border-color: #5eead4;
+  box-shadow: 0 3px 12px rgba(34, 197, 168, 0.35);
 }
 
 .menu-btn-primary .btn-meta {
@@ -746,7 +759,19 @@ button:focus-visible {
   background: #1a2230;
   color: var(--text-muted);
   cursor: pointer;
-  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease;
+}
+
+.toggle-btn:hover {
+  background: #28354c;
+  border-color: var(--accent-amber);
+  color: var(--text-main);
+}
+
+.toggle-btn:active {
+  transform: scale(0.95);
+  background: #162030;
+  border-color: var(--accent-wind);
 }
 
 .toggle-pill.on,
@@ -872,15 +897,19 @@ button:focus-visible {
   font-size: 0.82rem;
   cursor: pointer;
   flex-shrink: 0;
-  transition: filter 120ms ease, transform 100ms ease;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
 }
 
-.level-play-btn:hover {
-  filter: brightness(1.08);
+.level-play-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #86fae7, #2dd4b8);
+  border-color: #ccfbf1;
+  box-shadow: 0 4px 14px rgba(34, 197, 168, 0.38);
 }
 
-.level-play-btn:active {
-  transform: scale(0.97);
+.level-play-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  background: linear-gradient(180deg, #2dd4b8, #179b84);
+  border-color: #5eead4;
 }
 
 .howto-grid {
@@ -1065,7 +1094,7 @@ kbd {
   font-weight: 700;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 100ms ease, filter 140ms ease;
+  transition: background 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
 }
 
 .btn-primary {
@@ -1080,14 +1109,30 @@ kbd {
   border-color: var(--border-iron);
 }
 
-.btn-primary:hover,
-.btn-secondary:hover {
-  filter: brightness(1.08);
+.btn-primary:hover {
+  background: linear-gradient(180deg, #86fae7, #2dd4b8);
+  border-color: #ccfbf1;
+  box-shadow: 0 6px 18px rgba(34, 197, 168, 0.38);
 }
 
-.btn-primary:active,
+.btn-primary:active {
+  transform: scale(0.97);
+  background: linear-gradient(180deg, #2dd4b8, #179b84);
+  border-color: #5eead4;
+}
+
+.btn-secondary:hover {
+  background: #313e56;
+  border-color: var(--accent-amber);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
 .btn-secondary:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+  background: #1b2333;
+  border-color: var(--accent-wind);
+  color: var(--accent-wind);
 }
 
 /* ---------- Touch Controls ---------- */
