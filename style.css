@@ -1037,7 +1037,14 @@ button:focus-visible {
 }
 
 .overlay-card.danger {
-  border-top-color: var(--danger);
+  background: linear-gradient(180deg, rgba(42, 21, 29, 0.96), rgba(24, 16, 24, 0.98));
+  border-color: rgba(248, 113, 113, 0.48);
+  border-top: 4px solid var(--danger);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.68), 0 0 28px rgba(248, 113, 113, 0.16);
+}
+
+.overlay-card.danger .overlay-kicker {
+  color: #fca5a5;
 }
 
 .overlay-kicker {
