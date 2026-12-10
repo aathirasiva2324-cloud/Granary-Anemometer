@@ -640,7 +640,10 @@ button:focus-visible {
   font-size: clamp(1.6rem, 4vw, 2.35rem);
   font-weight: 900;
   text-transform: uppercase;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+  text-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.72),
+    0 0 22px rgba(245, 214, 138, 0.28),
+    0 0 38px rgba(94, 234, 212, 0.16);
 }
 
 .title-line {
@@ -653,6 +656,9 @@ button:focus-visible {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter:
+    drop-shadow(0 3px 10px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 0 18px rgba(245, 214, 138, 0.35));
   animation: titleShimmer 4.5s linear infinite;
 }
 
