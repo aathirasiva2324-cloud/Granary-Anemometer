@@ -712,20 +712,20 @@ button:focus-visible {
 }
 
 .menu-btn-primary {
-  background: linear-gradient(180deg, var(--accent-wheat), var(--accent-amber));
-  border-color: #f7de9c;
-  color: #141923;
-  box-shadow: 0 8px 22px rgba(226, 164, 66, 0.28);
+  background: linear-gradient(180deg, #67f5de, #22c5a8);
+  border-color: #99f6e4;
+  color: #090e17;
+  box-shadow: 0 8px 22px rgba(34, 197, 168, 0.3);
 }
 
 .menu-btn-primary:hover {
-  background: linear-gradient(180deg, #fae2a5, #eab152);
-  border-color: #fff2cc;
-  box-shadow: 0 10px 26px rgba(226, 164, 66, 0.42);
+  background: linear-gradient(180deg, #86fae7, #2dd4b8);
+  border-color: #ccfbf1;
+  box-shadow: 0 10px 26px rgba(34, 197, 168, 0.45);
 }
 
 .menu-btn-primary .btn-meta {
-  color: rgba(20, 25, 35, 0.78);
+  color: #0f172a;
 }
 
 .btn-meta {
@@ -865,10 +865,10 @@ button:focus-visible {
 .level-play-btn {
   padding: 0.42rem 0.85rem;
   border-radius: 7px;
-  border: 1px solid transparent;
-  background: linear-gradient(180deg, var(--accent-wheat), var(--accent-amber));
-  color: #141923;
-  font-weight: 700;
+  border: 1px solid #99f6e4;
+  background: linear-gradient(180deg, #67f5de, #22c5a8);
+  color: #090e17;
+  font-weight: 800;
   font-size: 0.82rem;
   cursor: pointer;
   flex-shrink: 0;
@@ -1069,8 +1069,9 @@ kbd {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, var(--accent-wheat), var(--accent-amber));
-  color: #151922;
+  background: linear-gradient(180deg, #67f5de, #22c5a8);
+  border-color: #99f6e4;
+  color: #090e17;
 }
 
 .btn-secondary {
