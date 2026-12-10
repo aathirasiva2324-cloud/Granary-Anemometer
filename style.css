@@ -357,20 +357,27 @@ body {
 }
 
 .hud-btn {
-  background: #252f41;
-  color: var(--text-main);
-  border: 1px solid var(--border-iron);
+  background: rgba(22, 30, 44, 0.85);
+  color: #b4c2d6;
+  border: 1px solid #45556e;
   border-radius: 6px;
   padding: 0.32rem 0.7rem;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.hud-btn[aria-pressed="false"] {
+  color: #8b9bb4;
+  border-color: #3a485e;
+  background: rgba(16, 22, 33, 0.75);
 }
 
 .hud-btn:hover {
-  background: #2f3b52;
-  border-color: var(--accent-amber);
+  background: #2b384f;
+  color: #edf2f7;
+  border-color: #7086a8;
   transform: translateY(-1px);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
 }
@@ -990,9 +997,24 @@ button:focus-visible {
 
 .menu-btn-back {
   justify-content: center;
-  background: rgba(25, 33, 48, 0.9);
+  background: rgba(18, 25, 38, 0.78);
+  color: #a3b3c9;
+  border-color: #4a5b75;
   font-size: 0.88rem;
   padding: 0.58rem 0.9rem;
+}
+
+.menu-btn-back:hover {
+  background: rgba(30, 40, 58, 0.92);
+  color: #dbe6f5;
+  border-color: #7086a8;
+  transform: translateX(-3px);
+}
+
+.menu-btn-toggle[aria-pressed="false"] {
+  color: #9aa7bd;
+  border-color: #42526b;
+  background: rgba(20, 27, 40, 0.78);
 }
 
 .menu-btn-back:hover {
@@ -1139,9 +1161,9 @@ kbd {
 }
 
 .btn-secondary {
-  background: #252f41;
-  color: var(--text-main);
-  border-color: var(--border-iron);
+  background: rgba(22, 30, 44, 0.82);
+  color: #a3b3c9;
+  border-color: #4a5b75;
 }
 
 .btn-primary:hover {
@@ -1157,9 +1179,9 @@ kbd {
 }
 
 .btn-secondary:hover {
-  background: #313e56;
-  border-color: var(--accent-amber);
-  color: #ffffff;
+  background: rgba(34, 45, 65, 0.94);
+  border-color: #7086a8;
+  color: #dbe6f5;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
