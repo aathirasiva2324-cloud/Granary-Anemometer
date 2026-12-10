@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>G0535: Granary Anemometer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header id="hud-bar" class="hud-bar" aria-label="Game status">
+      <div class="hud-group">
+        <span class="hud-badge">G0535</span>
+        <span id="hud-level" class="hud-text">Level 1</span>
+        <span id="hud-status" class="hud-status-chip">ACTIVE</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">Towers</span>
+        <span id="hud-anemometers" class="hud-value">0 / 0</span>
+      </div>
+      <div id="hud-moves-box" class="hud-group hud-moves-box">
+        <span class="hud-label">Moves</span>
+        <span id="hud-moves" class="hud-value hud-moves-val">32</span>
+        <span id="hud-moves-warn" class="moves-warn hidden">LOW</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">Target</span>
+        <span id="hud-wind" class="hud-value">10.0 m/s</span>
+      </div>
+      <div id="hud-rotor-chip" class="hud-group hud-rotor-chip">
+        <span class="hud-label">Rotor</span>
+        <span id="hud-rotor-angle" class="hud-value">--&deg;</span>
+      </div>
+      <div class="hud-group">
+        <span id="hud-hatch-status" class="hatch-badge">LOCKED</span>
+      </div>
+      <div class="hud-group hud-actions">
+        <button id="btn-hud-sound" class="hud-btn" type="button" title="Toggle Sound" aria-pressed="true">Sound: ON</button>
+        <button id="btn-hint" class="hud-btn" type="button" title="Puzzle Hint (H)">Hint</button>
+        <button id="btn-restart" class="hud-btn" type="button" title="Restart Level (R)">Restart</button>
+        <button id="btn-pause" class="hud-btn" type="button" title="Pause (P / Esc)">Pause</button>
+      </div>
+    </header>
+
+    <section id="tower-gauge-bar" class="tower-gauge-bar is-menu" aria-label="Tower wind-speed gauges">
+      <div class="target-pill">
+        <span class="target-label">TARGET</span>
+        <span id="gauge-target-value" class="target-value">10.0 m/s</span>
+      </div>
+      <div id="tower-gauges-list" class="tower-gauges-list"></div>
+      <div class="puzzle-progress-wrap" aria-label="Puzzle balance progress">
+        <div class="puzzle-progress-top">
+          <span class="progress-label">BALANCE</span>
+          <span id="puzzle-trend-badge" class="trend-badge">READY</span>
+          <span id="puzzle-progress-pct" class="progress-pct">0%</span>
+        </div>
+        <div class="puzzle-progress-track">
+          <div id="puzzle-progress-fill" class="puzzle-progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="stage-container">
+      <canvas id="game-canvas" width="960" height="540" aria-label="G0535: Granary Anemometer 2D Platformer"></canvas>
+
+      <div id="objective-pill" class="objective-pill is-menu" aria-live="polite">
+        Objective: Equalize all tower gauges
+      </div>
+      <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+      <div id="level-transition" class="level-transition" aria-hidden="true"></div>
+
+      <!-- Main Menu & Sub-Screens (rendered over live animated 2D granary canvas) -->
+      <div id="main-menu" class="menu-backdrop" role="dialog" aria-modal="true" aria-label="Main Menu">
+        <div class="menu-panel">
+          <div class="menu-header">
+            <div class="menu-sector-tag">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              SECTOR G0535 // WIND TELEMETRY
+            </div>
+            <h1 class="menu-title">
+              <span class="title-line">GRANARY</span>
+              <span class="title-line title-accent">ANEMOMETER</span>
+            </h1>
+            <p class="menu-tagline">Terraced Grain Elevators &amp; Crosswind Platformer</p>
+          </div>
+
+          <!-- Home View -->
+          <section id="menu-view-home" class="menu-view active" aria-label="Main menu actions">
+            <div class="menu-btn-stack">
+              <button id="menu-btn-play" class="menu-btn menu-btn-primary" type="button">
+                <span>Play Game</span>
+                <span class="btn-meta">Level 1</span>
+              </button>
+              <button id="menu-btn-levels" class="menu-btn" type="button">
+                <span>Level Selection</span>
+                <span class="btn-meta">2 Levels</span>
+              </button>
+              <button id="menu-btn-howto" class="menu-btn" type="button">
+                <span>How to Play</span>
+                <span class="btn-meta">Controls</span>
+              </button>
+              <button id="menu-btn-settings" class="menu-btn" type="button">
+                <span>Settings</span>
+                <span class="btn-meta">Audio &amp; Touch</span>
+              </button>
+              <button id="menu-btn-sound" class="menu-btn menu-btn-toggle" type="button" aria-pressed="true">
+                <span>Sound</span>
+                <span id="menu-sound-badge" class="toggle-pill on">ON</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Level Selection View -->
+          <section id="menu-view-levels" class="menu-view" aria-label="Level selection">
+            <h2 class="subview-title">Select Granary Sector</h2>
+            <div id="level-select-list" class="level-list"></div>
+            <button class="menu-btn menu-btn-back" data-menu-back type="button">&larr; Back to Menu</button>
+          </section>
+
+          <!-- How to Play View -->
+          <section id="menu-view-howto" class="menu-view" aria-label="How to play">
+            <h2 class="subview-title">Field Technician Manual</h2>
+            <div class="howto-grid">
+              <div class="howto-card">
+                <h3>Movement</h3>
+                <p>Use <kbd>A</kbd><kbd>D</kbd> or <kbd>&larr;</kbd><kbd>&rarr;</kbd> to move, and <kbd>W</kbd> / <kbd>Space</kbd> to jump. On mobile, use the on-screen touch controls.</p>
+              </div>
+              <div class="howto-card">
+                <h3>Calibrate Anemometers</h3>
+                <p>Press <kbd>E</kbd>, walk past, or <kbd>Click</kbd> / tap spinning cup-rotor gauges when within range to calibrate them and unlock updraft ducts.</p>
+              </div>
+              <div class="howto-card">
+                <h3>Wind &amp; Hazards</h3>
+                <p>Ride cyan updrafts to high catwalks, compensate for crosswinds, and avoid auger spikes and patrolling mill blades.</p>
+              </div>
+            </div>
+            <button class="menu-btn menu-btn-back" data-menu-back type="button">&larr; Back to Menu</button>
+          </section>
+
+          <!-- Settings View -->
+          <section id="menu-view-settings" class="menu-view" aria-label="Settings">
+            <h2 class="subview-title">Station Settings</h2>
+            <div class="settings-list">
+              <div class="setting-row">
+                <div>
+                  <div class="setting-name">Master Audio</div>
+                  <div class="setting-desc">Mute or unmute all sound effects and music</div>
+                </div>
+                <button id="settings-sound-toggle" class="toggle-btn on" type="button" aria-pressed="true">ON</button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-name">SFX Volume</div>
+                  <div class="setting-desc">Footsteps, rotor turns, switches &amp; alerts</div>
+                </div>
+                <div class="slider-wrap">
+                  <input id="settings-sfx-volume" class="volume-slider" type="range" min="0" max="100" value="75" aria-label="SFX Volume" />
+                  <span id="settings-sfx-val" class="slider-val">75%</span>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-name">Music Volume</div>
+                  <div class="setting-desc">Atmospheric industrial granary ambience</div>
+                </div>
+                <div class="slider-wrap">
+                  <input id="settings-music-volume" class="volume-slider" type="range" min="0" max="100" value="45" aria-label="Music Volume" />
+                  <span id="settings-music-val" class="slider-val">45%</span>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-name">Touch Controls</div>
+                  <div class="setting-desc">Show on-screen D-pad &amp; jump buttons</div>
+                </div>
+                <button id="settings-touch-mode" class="toggle-btn" type="button">AUTO</button>
+              </div>
+            </div>
+            <button class="menu-btn menu-btn-back" data-menu-back type="button">&larr; Back to Menu</button>
+          </section>
+        </div>
+      </div>
+
+      <!-- In-Game Pause / Level Complete / Game Over / Victory Overlay -->
+      <div id="overlay-screen" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="overlay-card">
+          <p id="overlay-kicker" class="overlay-kicker">SECTOR G0535</p>
+          <h2 id="overlay-title" class="overlay-title">Granary Anemometer</h2>
+          <p id="overlay-subtitle" class="overlay-subtitle"></p>
+          <div id="overlay-stats" class="overlay-stats hidden"></div>
+          <div class="overlay-actions">
+            <button id="btn-primary" class="btn-primary" type="button">Continue</button>
+            <button id="btn-secondary" class="btn-secondary hidden" type="button">Restart Sector</button>
+            <button id="btn-menu-return" class="btn-secondary" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="touch-controls" class="touch-controls" aria-label="Touch controls">
+        <div class="touch-cluster">
+          <button class="touch-btn" data-action="left" type="button" aria-label="Move left">&larr;</button>
+          <button class="touch-btn" data-action="right" type="button" aria-label="Move right">&rarr;</button>
+        </div>
+        <div class="touch-cluster">
+          <button class="touch-btn touch-btn-jump" data-action="jump" type="button" aria-label="Jump">JUMP</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
