@@ -50,11 +50,13 @@ export class UIManager {
     this.objectivePill = document.getElementById("objective-pill");
     this.toastBanner = document.getElementById("toast-banner");
     this.damageVignette = document.getElementById("damage-vignette");
+    this.levelCompleteFlash = document.getElementById("level-complete-flash");
     this.levelTransition = document.getElementById("level-transition");
     this.transitionKicker = document.getElementById("transition-kicker");
     this.transitionTitle = document.getElementById("transition-title");
     this._toastTimer = null;
     this._damageTimer = null;
+    this._completeFlashTimer = null;
     this._transitioning = false;
 
     // Main Menu elements
@@ -207,6 +209,15 @@ export class UIManager {
     this._damageTimer = setTimeout(() => {
       this.damageVignette.classList.remove("active");
     }, 360);
+  }
+
+  flashLevelComplete() {
+    if (!this.levelCompleteFlash) return;
+    this.levelCompleteFlash.classList.add("active");
+    if (this._completeFlashTimer) clearTimeout(this._completeFlashTimer);
+    this._completeFlashTimer = setTimeout(() => {
+      this.levelCompleteFlash.classList.remove("active");
+    }, 420);
   }
 
   /**
