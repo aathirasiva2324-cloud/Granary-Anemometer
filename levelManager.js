@@ -359,8 +359,9 @@ export class LevelManager {
         }
       }
       if (obstacle.hits(this.player)) {
-        this.vfx.emitSparks(this.player.centerX, this.player.centerY, 14, "#f87171");
-        this.camera.shake(6, 0.25);
+        this.player.triggerDamageFlash();
+        this.vfx.emitDamageImpact(this.player.centerX, this.player.centerY);
+        this.camera.shake(7, 0.28);
         const msg =
           obstacle.type === "auger_hopper"
             ? "Pulled into an active clogged auger hopper."
@@ -371,6 +372,8 @@ export class LevelManager {
     }
 
     if (this.player.y > this.worldHeight + 40) {
+      this.player.triggerDamageFlash();
+      this.camera.shake(5, 0.22);
       gameState.failLevel("Fell into the lower grain hopper.");
       return events;
     }
