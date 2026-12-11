@@ -1027,6 +1027,20 @@ button:focus-visible {
   opacity: 1;
 }
 
+.level-complete-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(134, 250, 231, 0.14) 0%, rgba(34, 197, 168, 0.36) 100%);
+  transition: opacity 320ms ease;
+}
+
+.level-complete-flash.active {
+  opacity: 1;
+}
+
 .level-item-title {
   font-weight: 700;
   font-size: 0.92rem;
