@@ -382,6 +382,10 @@ export class LevelManager {
     }
 
     if (gameState.isAllCalibrated() && intersects(this.player, this.goal)) {
+      this.vfx.emitLevelComplete(
+        this.goal.x + this.goal.width * 0.5,
+        this.goal.y + this.goal.height * 0.5
+      );
       this.camera.shake(4.0, 0.24);
       if (gameState.levelIndex + 1 >= this.totalLevels) {
         gameState.setState("VICTORY");
