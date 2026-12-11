@@ -167,6 +167,38 @@ export class VFXManager {
   }
 
   /**
+   * Emits a subtle floating reward-collection animation (golden motes + soft ring).
+   * @param {number} x
+   * @param {number} y
+   */
+  emitRewardCollect(x, y) {
+    this.rings.push({
+      x,
+      y,
+      radius: 8,
+      maxRadius: 34,
+      color: "#f5d68a",
+      life: 0.38,
+      maxLife: 0.38,
+    });
+    for (let i = 0; i < 8; i++) {
+      this._pushParticle({
+        kind: "dust",
+        x: x + (Math.random() * 18 - 9),
+        y: y + (Math.random() * 8 - 4),
+        vx: Math.random() * 26 - 13,
+        vy: -42 - Math.random() * 32,
+        gravity: -8,
+        size: 2 + Math.random() * 1.6,
+        color: i % 2 === 0 ? "#f5d68a" : "#86fae7",
+        alpha: 0.9,
+        life: 0.45 + Math.random() * 0.2,
+        maxLife: 0.65,
+      });
+    }
+  }
+
+  /**
    * @param {number} x
    * @param {number} y
    */
