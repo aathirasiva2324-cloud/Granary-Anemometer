@@ -217,6 +217,7 @@ export class LevelManager {
             const item = c.obj;
             this.vfx.emitSparks(item.centerX, item.centerY, 8, "#5eead4");
             this.vfx.emitSteam(item.centerX, item.y, 3);
+            this.camera.shake(1.6, 0.1);
             events.switchToggled = true;
             events.switchLabel = `${item.label} ${item.active ? "ON" : "OFF"}`;
             if (item.targetWindZoneId) {
@@ -262,6 +263,7 @@ export class LevelManager {
       }
       if (adjustedAnemometer.calibrated) {
         this.vfx.emitPuzzleSuccess(adjustedAnemometer.centerX, adjustedAnemometer.centerY);
+        this.camera.shake(2.2, 0.14);
         events.gaugeEqualized = true;
         events.equalizedLabel = adjustedAnemometer.towerLabel;
       } else {
@@ -354,6 +356,7 @@ export class LevelManager {
             obstacle.hopperState === HOPPER_STATES.ACTIVE
           ) {
             this.vfx.emitGrainBurst(obstacle.x + obstacle.width * 0.5, obstacle.y, 6);
+            this.camera.shake(2.4, 0.14);
             events.hopperActivated = true;
           }
         }
@@ -379,6 +382,7 @@ export class LevelManager {
     }
 
     if (gameState.isAllCalibrated() && intersects(this.player, this.goal)) {
+      this.camera.shake(4.0, 0.24);
       if (gameState.levelIndex + 1 >= this.totalLevels) {
         gameState.setState("VICTORY");
       } else {
