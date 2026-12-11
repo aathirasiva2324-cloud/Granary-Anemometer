@@ -256,6 +256,7 @@ export class LevelManager {
       if (refund > 0) {
         gameState.refundMoves(refund);
         events.refundedMoves = refund;
+        this.vfx.emitRewardCollect(adjustedAnemometer.centerX, adjustedAnemometer.centerY);
       } else {
         adjustedAnemometer.setAdjustmentFeedback(trend);
       }
