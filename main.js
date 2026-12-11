@@ -64,32 +64,45 @@ function syncUI() {
 const ui = new UIManager(LEVELS, progression, {
   onStartLevel: (index) => {
     if (!progression.isLevelUnlocked(index)) return;
-    ui.runLevelTransition(() => {
-      gameState.resetCampaign();
-      gameState.levelIndex = index;
-      loadCurrentLevel();
-      gameState.setState(GAME_STATES.PLAYING);
-      syncUI();
-    });
+    const lvl = LEVELS[index];
+    ui.runLevelTransition(
+      () => {
+        gameState.resetCampaign();
+        gameState.levelIndex = index;
+        loadCurrentLevel();
+        gameState.setState(GAME_STATES.PLAYING);
+        syncUI();
+      },
+      { kicker: "ENTERING SECTOR", title: lvl ? lvl.name : `Level ${index + 1}` }
+    );
   },
   onResume: () => {
     gameState.setState(GAME_STATES.PLAYING);
     syncUI();
   },
   onNextLevel: () => {
-    ui.runLevelTransition(() => {
-      gameState.levelIndex += 1;
-      loadCurrentLevel();
-      gameState.setState(GAME_STATES.PLAYING);
-      syncUI();
-    });
+    const nextIdx = gameState.levelIndex + 1;
+    const nextLvl = LEVELS[nextIdx];
+    ui.runLevelTransition(
+      () => {
+        gameState.levelIndex = nextIdx;
+        loadCurrentLevel();
+        gameState.setState(GAME_STATES.PLAYING);
+        syncUI();
+      },
+      { kicker: "NEXT SECTOR", title: nextLvl ? nextLvl.name : `Level ${nextIdx + 1}` }
+    );
   },
   onRestartLevel: () => {
-    ui.runLevelTransition(() => {
-      loadCurrentLevel();
-      gameState.setState(GAME_STATES.PLAYING);
-      syncUI();
-    });
+    const curLvl = LEVELS[gameState.levelIndex];
+    ui.runLevelTransition(
+      () => {
+        loadCurrentLevel();
+        gameState.setState(GAME_STATES.PLAYING);
+        syncUI();
+      },
+      { kicker: "RESETTING SECTOR", title: curLvl ? curLvl.name : "Restarting..." }
+    );
   },
   onRequestRestart: () => {
     gameState.requestRestartConfirm();
@@ -100,12 +113,15 @@ const ui = new UIManager(LEVELS, progression, {
     syncUI();
   },
   onRestartCampaign: () => {
-    ui.runLevelTransition(() => {
-      gameState.resetCampaign();
-      loadCurrentLevel();
-      gameState.setState(GAME_STATES.PLAYING);
-      syncUI();
-    });
+    ui.runLevelTransition(
+      () => {
+        gameState.resetCampaign();
+        loadCurrentLevel();
+        gameState.setState(GAME_STATES.PLAYING);
+        syncUI();
+      },
+      { kicker: "NEW SHIFT", title: LEVELS[0].name }
+    );
   },
   onTogglePause: () => {
     if (gameState.current === GAME_STATES.PLAYING) {
@@ -116,11 +132,14 @@ const ui = new UIManager(LEVELS, progression, {
     syncUI();
   },
   onReturnToMenu: () => {
-    ui.runLevelTransition(() => {
-      ui.refreshLevelSelect();
-      gameState.setState(GAME_STATES.MENU);
-      syncUI();
-    });
+    ui.runLevelTransition(
+      () => {
+        ui.refreshLevelSelect();
+        gameState.setState(GAME_STATES.MENU);
+        syncUI();
+      },
+      { kicker: "GRANARY G0535", title: "Main Menu" }
+    );
   },
   onToggleSound: () => {
     sound.setEnabled(!sound.enabled);
@@ -245,6 +264,7 @@ function update(dt) {
         ui.refreshLevelSelect();
       }
       sound.playVictory();
+      ui.flashLevelComplete();
       ui.showNotification("Sector Cleared!", "success", 3000);
     }
   } else {
