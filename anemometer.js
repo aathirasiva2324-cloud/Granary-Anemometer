@@ -75,6 +75,7 @@ export class Anemometer {
     this.feedbackText = "";
     this.feedbackColor = "#5eead4";
     this.feedbackTimer = 0;
+    this.rewardAnimTimer = 0;
   }
 
   get centerX() {
@@ -134,8 +135,9 @@ export class Anemometer {
     }
     this.hasClaimedExactRefund = true;
     this.feedbackText = `+${bonus} MOVES!`;
-    this.feedbackColor = "#5eead4";
+    this.feedbackColor = "#86fae7";
     this.feedbackTimer = 1.4;
+    this.rewardAnimTimer = 0.65;
     return bonus;
   }
 
@@ -188,6 +190,9 @@ export class Anemometer {
     }
     if (this.feedbackTimer > 0) {
       this.feedbackTimer = Math.max(0, this.feedbackTimer - dt);
+    }
+    if (this.rewardAnimTimer > 0) {
+      this.rewardAnimTimer = Math.max(0, this.rewardAnimTimer - dt);
     }
   }
 
@@ -369,12 +374,22 @@ export class Anemometer {
     }
 
     if (this.feedbackTimer > 0 && this.feedbackText) {
+      const floatProgress = 1 - Math.min(1, this.feedbackTimer / 1.4);
+      const riseY = floatProgress * 16;
+      const popScale =
+        this.rewardAnimTimer > 0
+          ? 1 + 0.2 * Math.sin((this.rewardAnimTimer / 0.65) * Math.PI)
+          : 1;
+
+      ctx.save();
+      ctx.translate(cx, cy - (inRange ? 66 : 44) - riseY);
+      ctx.scale(popScale, popScale);
       ctx.globalAlpha = Math.min(1, this.feedbackTimer * 1.6);
       ctx.font = "bold 10px Consolas, monospace";
       ctx.textAlign = "center";
       ctx.fillStyle = this.feedbackColor;
-      ctx.fillText(this.feedbackText, cx, cy - (inRange ? 66 : 44));
-      ctx.globalAlpha = 1;
+      ctx.fillText(this.feedbackText, 0, 0);
+      ctx.restore();
     }
 
     ctx.restore();
