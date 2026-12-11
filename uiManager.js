@@ -51,8 +51,11 @@ export class UIManager {
     this.toastBanner = document.getElementById("toast-banner");
     this.damageVignette = document.getElementById("damage-vignette");
     this.levelTransition = document.getElementById("level-transition");
+    this.transitionKicker = document.getElementById("transition-kicker");
+    this.transitionTitle = document.getElementById("transition-title");
     this._toastTimer = null;
     this._damageTimer = null;
+    this._transitioning = false;
 
     // Main Menu elements
     this.mainMenu = document.getElementById("main-menu");
@@ -207,21 +210,33 @@ export class UIManager {
   }
 
   /**
-   * Smoothly fades the stage during level transitions.
+   * Smoothly transitions between levels or screens with an industrial airlock banner.
    * @param {() => void} onMidpoint
+   * @param {{ kicker?: string, title?: string }} [meta={}]
    */
-  runLevelTransition(onMidpoint) {
+  runLevelTransition(onMidpoint, meta = {}) {
     if (!this.levelTransition) {
       onMidpoint();
       return;
     }
+    if (this._transitioning) return;
+    this._transitioning = true;
+
+    if (this.transitionKicker) {
+      this.transitionKicker.textContent = meta.kicker ?? "SECTOR G0535";
+    }
+    if (this.transitionTitle) {
+      this.transitionTitle.textContent = meta.title ?? "Loading...";
+    }
+
     this.levelTransition.classList.add("active");
     setTimeout(() => {
       onMidpoint();
-      requestAnimationFrame(() => {
+      setTimeout(() => {
         this.levelTransition.classList.remove("active");
-      });
-    }, 200);
+        this._transitioning = false;
+      }, 150);
+    }, 240);
   }
 
   _populateLevelSelect() {
