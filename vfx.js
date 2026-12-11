@@ -218,6 +218,34 @@ export class VFXManager {
   }
 
   /**
+   * Emits a celebratory double-ring and rising spark burst when completing a level.
+   * @param {number} x
+   * @param {number} y
+   */
+  emitLevelComplete(x, y) {
+    this.rings.push({
+      x,
+      y,
+      radius: 10,
+      maxRadius: 68,
+      color: "#86fae7",
+      life: 0.55,
+      maxLife: 0.55,
+    });
+    this.rings.push({
+      x,
+      y,
+      radius: 6,
+      maxRadius: 46,
+      color: "#f5d68a",
+      life: 0.42,
+      maxLife: 0.42,
+    });
+    this.emitSparks(x, y, 18, "#86fae7");
+    this.emitSparks(x, y, 12, "#f5d68a");
+  }
+
+  /**
    * @param {number} x
    * @param {number} y
    */
