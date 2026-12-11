@@ -199,6 +199,25 @@ export class VFXManager {
   }
 
   /**
+   * Emits a sharp crimson shockwave and sparks when the player takes damage.
+   * @param {number} x
+   * @param {number} y
+   */
+  emitDamageImpact(x, y) {
+    this.rings.push({
+      x,
+      y,
+      radius: 8,
+      maxRadius: 48,
+      color: "#f87171",
+      life: 0.36,
+      maxLife: 0.36,
+    });
+    this.emitSparks(x, y, 14, "#f87171");
+    this.emitSparks(x, y, 6, "#fde047");
+  }
+
+  /**
    * @param {number} x
    * @param {number} y
    */
