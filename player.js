@@ -45,6 +45,7 @@ export class Player {
     this.animState = PLAYER_ANIMS.IDLE;
     this.animTime = 0;
     this.startMoveTimer = 0;
+    this.damageFlashTimer = 0;
     this.scarfPhase = 0;
     this.stepPuffTimer = 0;
     this.dustPuffs = [];
@@ -60,6 +61,10 @@ export class Player {
 
   get centerY() {
     return this.y + this.height * 0.5;
+  }
+
+  triggerDamageFlash() {
+    this.damageFlashTimer = 0.45;
   }
 
   /**
@@ -185,6 +190,9 @@ export class Player {
     if (this.startMoveTimer > 0) {
       this.startMoveTimer = Math.max(0, this.startMoveTimer - dt);
     }
+    if (this.damageFlashTimer > 0) {
+      this.damageFlashTimer = Math.max(0, this.damageFlashTimer - dt);
+    }
 
     this.scarfPhase +=
       dt * (4.5 + Math.abs(ambientWindX) * 0.045 + Math.abs(this.vx) * 0.02);
@@ -294,6 +302,16 @@ export class Player {
 
     ctx.save();
     ctx.translate(cx, footY);
+
+    // Crimson damage impact aura when hit
+    if (this.damageFlashTimer > 0) {
+      const hitAlpha = Math.min(0.65, (this.damageFlashTimer / 0.45) * 0.65);
+      ctx.fillStyle = `rgba(248, 113, 113, ${hitAlpha})`;
+      ctx.beginPath();
+      ctx.arc(0, -20, 22, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     ctx.scale(
       this.facing * (1 + startPulse * 0.08),
       1 - startPulse * 0.07
