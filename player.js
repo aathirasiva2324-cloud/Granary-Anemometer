@@ -242,10 +242,15 @@ export class Player {
     let leftLegY = 0;
     let rightLegY = 0;
     let armAngle = 0.1;
+    let torsoScaleY = 1;
+    let headOffsetY = 0;
 
     if (this.animState === PLAYER_ANIMS.IDLE) {
-      bobY = Math.sin(this.animTime * 3.2) * 1.1;
-      armAngle = Math.sin(this.animTime * 3.2) * 0.08;
+      const breath = Math.sin(this.animTime * 2.6);
+      bobY = breath * 1.3;
+      torsoScaleY = 1 + breath * 0.025;
+      headOffsetY = Math.sin(this.animTime * 2.6 - 0.45) * 0.7;
+      armAngle = 0.14 + Math.sin(this.animTime * 2.6 - 0.6) * 0.11;
     } else if (this.animState === PLAYER_ANIMS.RUN) {
       const stride = Math.sin(this.animTime * 15);
       bobY = -Math.abs(stride) * 2.2;
@@ -318,10 +323,11 @@ export class Player {
     this._drawBoot(ctx, leftLegX, leftLegY);
     this._drawBoot(ctx, rightLegX, rightLegY);
 
-    // Upper body group (leans & bobs)
+    // Upper body group (leans, bobs, and breathes)
     ctx.save();
     ctx.translate(0, -10 + bobY);
     ctx.rotate(torsoLean);
+    ctx.scale(1, torsoScaleY);
 
     // Field-kit telemetry backpack with antenna
     ctx.fillStyle = "#475569";
@@ -333,9 +339,10 @@ export class Player {
     ctx.moveTo(-10, -15);
     ctx.lineTo(-10, -21);
     ctx.stroke();
-    ctx.fillStyle = "#5eead4";
+    const antennaPulse = 0.65 + 0.35 * Math.sin(this.scarfPhase * 0.9);
+    ctx.fillStyle = `rgba(94, 234, 212, ${antennaPulse})`;
     ctx.beginPath();
-    ctx.arc(-10, -22, 1.6, 0, Math.PI * 2);
+    ctx.arc(-10, -22, 1.8, 0, Math.PI * 2);
     ctx.fill();
 
     // Overalls / Maintenance coat
@@ -349,7 +356,9 @@ export class Player {
     ctx.fillStyle = "#f5d68a";
     ctx.fillRect(1, -6, 4, 3.5);
 
-    // Head
+    // Head (with subtle breathing lag)
+    ctx.save();
+    ctx.translate(0, headOffsetY);
     ctx.fillStyle = "#f1c27d";
     ctx.fillRect(-6, -26, 13, 10);
     ctx.strokeRect(-6, -26, 13, 10);
@@ -361,12 +370,20 @@ export class Player {
     ctx.fillStyle = "#fef08a";
     ctx.fillRect(6, -29, 3, 3);
 
-    // Cyan-tinted Brass Goggles
+    // Cyan-tinted Brass Goggles + subtle idle lens glint
     ctx.fillStyle = "#5eead4";
     ctx.fillRect(1, -24, 7, 4);
+    if (this.animState === PLAYER_ANIMS.IDLE) {
+      const glintCycle = (this.animTime * 0.7) % 2.5;
+      if (glintCycle < 0.45) {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+        ctx.fillRect(2 + glintCycle * 10, -23.5, 2, 3);
+      }
+    }
     ctx.strokeStyle = "#b77936";
     ctx.lineWidth = 1.3;
     ctx.strokeRect(1, -24, 7, 4);
+    ctx.restore();
 
     // Articulated front arm + calibration wrench
     ctx.save();
