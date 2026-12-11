@@ -945,15 +945,72 @@ button:focus-visible {
 .level-transition {
   position: absolute;
   inset: 0;
-  background: #0b0f17;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, rgba(21, 32, 51, 0.96) 0%, #090e17 100%);
   opacity: 0;
   pointer-events: none;
   z-index: 20;
-  transition: opacity 220ms ease;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .level-transition.active {
   opacity: 1;
+  pointer-events: auto;
+}
+
+.transition-card {
+  text-align: center;
+  padding: 1.15rem 1.75rem;
+  border-radius: var(--radius-modal);
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid var(--border-ui);
+  border-top: 3px solid #22c5a8;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  transform: translateY(8px) scale(0.97);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.level-transition.active .transition-card {
+  transform: translateY(0) scale(1);
+}
+
+.transition-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #86fae7;
+  margin-bottom: 0.3rem;
+}
+
+.transition-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.65rem;
+}
+
+.transition-bar {
+  width: min(220px, 60vw);
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: #0d1626;
+  border: 1px solid #2b3a52;
+  overflow: hidden;
+}
+
+.transition-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #22c5a8, #67f5de);
+  transition: width 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.level-transition.active .transition-bar-fill {
+  width: 100%;
 }
 
 .damage-vignette {
