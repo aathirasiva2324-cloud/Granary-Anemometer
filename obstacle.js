@@ -190,6 +190,14 @@ export class Obstacle {
     const jitterX = isWarning ? Math.sin(this.cycleTime * 45) * 1.3 : 0;
     const hx = x + jitterX;
 
+    // Subtle ground contact shadow beneath moving/patrolling hoppers
+    if (this.rangeX > 0 || this.rangeY > 0) {
+      ctx.fillStyle = "rgba(6, 10, 18, 0.28)";
+      ctx.beginPath();
+      ctx.ellipse(hx + width * 0.5, y + height + 1, width * 0.48, 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     // Steel hopper funnel body
     ctx.fillStyle = "#263144";
     ctx.strokeStyle = INK;
@@ -328,6 +336,12 @@ export class Obstacle {
     const cx = this.x + this.width * 0.5;
     const cy = this.y + this.height * 0.5;
     const r = Math.min(this.width, this.height) * 0.5;
+
+    // Subtle shadow beneath moving rotary blade
+    ctx.fillStyle = "rgba(6, 10, 18, 0.28)";
+    ctx.beginPath();
+    ctx.ellipse(cx, this.y + this.height + 6, r * 0.85, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.translate(cx, cy);
     ctx.rotate(this.spin);
