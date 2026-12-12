@@ -46,6 +46,7 @@ export class Player {
     this.animTime = 0;
     this.startMoveTimer = 0;
     this.damageFlashTimer = 0;
+    this.shadowDropY = 0;
     this.scarfPhase = 0;
     this.stepPuffTimer = 0;
     this.dustPuffs = [];
@@ -162,8 +163,23 @@ export class Player {
       this._spawnDustPuff(this.centerX, this.y + this.height, 3);
     }
 
+    this.shadowDropY = this._computeShadowDrop(platforms);
     this._updateAnimationState(dt, ambientWindX);
     return movesConsumed;
+  }
+
+  _computeShadowDrop(platforms) {
+    if (this.grounded) return 0;
+    const footY = this.y + this.height;
+    const cx = this.centerX;
+    let best = 140;
+    for (const plat of platforms) {
+      if (cx >= plat.x - 6 && cx <= plat.x + plat.width + 6 && plat.y >= footY - 2) {
+        const dist = plat.y - footY;
+        if (dist < best) best = dist;
+      }
+    }
+    return best >= 140 ? -1 : Math.max(0, best);
   }
 
   _updateAnimationState(dt, ambientWindX) {
@@ -302,6 +318,20 @@ export class Player {
 
     ctx.save();
     ctx.translate(cx, footY);
+
+    // Subtle ground contact shadow projected onto the platform below
+    if (this.shadowDropY >= 0) {
+      const heightRatio = Math.max(0, 1 - this.shadowDropY / 130);
+      const shadowAlpha = 0.34 * heightRatio;
+      const rx = 6 + 6.5 * heightRatio;
+      const ry = 1.6 + 1.8 * heightRatio;
+      if (shadowAlpha > 0.03) {
+        ctx.fillStyle = `rgba(6, 10, 18, ${shadowAlpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.ellipse(0, this.shadowDropY + 0.5, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
     // Crimson damage impact aura when hit
     if (this.damageFlashTimer > 0) {
